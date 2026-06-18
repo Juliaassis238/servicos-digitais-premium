@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serviços Digitais Premium</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --burgundy: #6B1E2E;
+    --burgundy-dark: #4A1220;
+    --burgundy-light: #8C2B3F;
+    --black: #0A0A0A;
+    --off-black: #111111;
+    --white: #FFFFFF;
+    --off-white: #F9F6F2;
+    --light-gray: #F0ECEB;
+    --mid-gray: #C8BEB8;
+    --text-gray: #5A5055;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--off-white);
+    color: var(--black);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background-color: var(--black);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 40px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(107,30,46,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-rule {
+    width: 1px;
+    height: 80px;
+    background: var(--burgundy);
+    margin-bottom: 48px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--white);
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--burgundy-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--mid-gray);
+    margin-top: 32px;
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--burgundy);
+    margin: 48px auto 0;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-gray);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--burgundy), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 40px;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--burgundy);
+  }
+
+  .section-rule {
+    width: 40px;
+    height: 1px;
+    background: var(--burgundy);
+    margin: 28px auto 0;
+  }
+
+  /* ── SERVICES CATEGORIES ── */
+  .services-section { background: var(--off-white); padding: 100px 40px; }
+
+  .cat-block {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    margin-bottom: 3px;
+  }
+
+  .cat-dark  { background: var(--black); }
+  .cat-light { background: var(--white); border: 1px solid var(--light-gray); }
+
+  .cat-header {
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .cat-light .cat-header { border-right: 1px solid var(--light-gray); }
+
+  .cat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--burgundy);
+    opacity: 0.55;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .cat-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--white);
+  }
+
+  .cat-light .cat-title { color: var(--black); }
+
+  .cat-items {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .cat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 44px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s ease;
+    gap: 20px;
+  }
+
+  .cat-dark  .cat-item:last-child  { border-bottom: none; }
+  .cat-light .cat-item             { border-bottom: 1px solid var(--light-gray); }
+  .cat-light .cat-item:last-child  { border-bottom: none; }
+  .cat-dark  .cat-item:hover       { background: rgba(255,255,255,0.03); }
+  .cat-light .cat-item:hover       { background: var(--off-white); }
+
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .cat-light .cat-name { color: var(--black); }
+
+  .cat-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--burgundy-light);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .cat-light .cat-price { color: var(--burgundy); }
+
+  @media (max-width: 768px) {
+    .cat-block { grid-template-columns: 1fr; }
+    .cat-header {
+      padding: 32px 24px 20px;
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+    .cat-light .cat-header { border-bottom: 1px solid var(--light-gray); }
+    .cat-number { font-size: 44px; margin-bottom: 0; }
+    .cat-title  { font-size: 20px; }
+    .cat-item   { padding: 16px 24px; }
+    .cat-name   { font-size: 18px; }
+    .cat-price  { font-size: 15px; }
+  }
+
+  /* ── PACKAGES ── */
+  .packages-section {
+    background: var(--off-white);
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+
+  .package-card {
+    background: var(--white);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .package-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(107,30,46,0.12);
+  }
+
+  .package-card.featured {
+    background: var(--black);
+  }
+
+  .package-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--burgundy);
+  }
+
+  .package-card.featured::before {
+    background: linear-gradient(90deg, var(--burgundy), var(--burgundy-light));
+  }
+
+  .package-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .package-card.featured .package-tag {
+    color: var(--burgundy-light);
+  }
+
+  .package-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--black);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .package-card.featured .package-name {
+    color: var(--white);
+  }
+
+  .package-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--burgundy);
+    margin: 20px 0 32px;
+    line-height: 1;
+  }
+
+  .package-price span {
+    font-size: 20px;
+    font-weight: 400;
+    vertical-align: top;
+    margin-top: 8px;
+    display: inline-block;
+  }
+
+  .package-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--light-gray);
+    margin-bottom: 28px;
+  }
+
+  .package-card.featured .package-divider {
+    background: rgba(255,255,255,0.15);
+  }
+
+  .package-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .package-items li {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-gray);
+    padding-left: 20px;
+    position: relative;
+    letter-spacing: 0.01em;
+  }
+
+  .package-card.featured .package-items li {
+    color: var(--mid-gray);
+  }
+
+  .package-items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 1px;
+    background: var(--burgundy);
+  }
+
+  /* ── SOCIAL ENGAGEMENT SECTION ── */
+  .social-section {
+    background: var(--black);
+    padding: 100px 40px;
+  }
+
+  .social-section .section-title {
+    color: var(--white);
+  }
+
+  .social-section .section-title em {
+    color: var(--burgundy-light);
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    margin-top: 0;
+  }
+
+  .social-card {
+    background: #141414;
+    padding: 40px 36px;
+    position: relative;
+    border-top: 1px solid #1E1E1E;
+    transition: background 0.25s ease;
+  }
+
+  .social-card:hover {
+    background: #181010;
+  }
+
+  .social-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+
+  .social-card-sub {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .social-rule {
+    width: 24px;
+    height: 1px;
+    background: var(--burgundy);
+    margin-bottom: 24px;
+  }
+
+  .social-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .social-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .social-row:last-child {
+    border-bottom: none;
+  }
+
+  .social-row-qty {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #888;
+    letter-spacing: 0.02em;
+  }
+
+  .social-row-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .social-subsection {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .social-subsection-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  /* ── PAYMENT STRIP ── */
+  .payment-strip {
+    background: var(--burgundy-dark);
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .payment-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .payment-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .payment-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .payment-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.2);
+    margin: 28px auto;
+  }
+
+  .payment-detail {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--off-black);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .footer-rule {
+    width: 30px;
+    height: 1px;
+    background: var(--burgundy);
+    margin: 16px auto;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    section { padding: 72px 24px; }
+    .social-section { padding: 72px 24px; }
+    .payment-strip { padding: 48px 24px; }
+    footer { padding: 40px 24px; }
+    .hero { padding: 60px 24px; }
+    .package-card { padding: 40px 28px; }
+    .service-item { padding: 24px 20px; }
+  }
+
+  /* ── EXPANDABLE ITEMS ── */
+  .section-hint {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-gray);
+    letter-spacing: 0.08em;
+    margin-top: 16px;
+    font-style: italic;
+  }
+
+  .cat-item.expandable { flex-direction: column; align-items: stretch; cursor: pointer; }
+  .cat-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .cat-item-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .cat-chevron {
+    font-size: 20px;
+    color: var(--burgundy);
+    transition: transform 0.3s ease;
+    line-height: 1;
+    opacity: 0.7;
+  }
+  .cat-item.open .cat-chevron { transform: rotate(90deg); }
+
+  .cat-desc {
+    display: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    letter-spacing: 0.01em;
+  }
+  .cat-light .cat-desc {
+    color: var(--text-gray);
+    border-top: 1px solid var(--light-gray);
+  }
+  .cat-item.open .cat-desc { display: block; }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-rule"></div>
+  <div class="hero-eyebrow">Soluções Digitais Profissionais</div>
+  <h1 class="hero-title">
+    Serviços<br><em>Digitais</em>
+  </h1>
+  <p class="hero-subtitle">Design, tecnologia e estratégia para sua marca</p>
+  <div class="hero-divider"></div>
+  <div class="scroll-hint">Explorar</div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Tabela de Preço</span>
+      <h2 class="section-title">Serviços <em>Individuais</em></h2>
+      <div class="section-rule"></div>
+      <p class="section-hint">Clique em qualquer serviço e veja o que será entregue</p>
+    </div>
+
+    <div class="cat-block cat-dark">
+      <div class="cat-header">
+        <span class="cat-number">01</span>
+        <h3 class="cat-title">Web &amp; Identidade</h3>
+      </div>
+      <div class="cat-items">
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Criação de Sites Profissionais</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 400</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Site completo e responsivo com até 5 páginas (Home, Sobre, Serviços, Portfólio e Contato), domínio configurado, formulário de contato e integração com redes sociais.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Criação de Portfólios Digitais</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 300</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Portfólio online personalizado para exibir seus trabalhos com galeria de imagens, seção sobre você, área de contato e link pronto para compartilhar.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Currículos Profissionais Premium</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 75</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Currículo em PDF com design premium, formatação elegante, foto profissional incluída e versão pronta para envio por e-mail ou WhatsApp.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Criação de Logotipos</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 150</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Logotipo original criado do zero com até 3 propostas de conceito, arquivo final em PNG, SVG e PDF, versão colorida e em preto e branco.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Cartão de Visita Digital</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 80</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Cartão de visita digital interativo com seus dados, link para WhatsApp, redes sociais e portfólio — compartilhável por link ou QR Code.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Assinatura Profissional para E-mail</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 80</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Assinatura formatada com nome, cargo, contatos, logo e links das redes sociais — pronta para inserir no Gmail, Outlook ou qualquer outro cliente de e-mail.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block cat-light">
+      <div class="cat-header">
+        <span class="cat-number">02</span>
+        <h3 class="cat-title">Dados &amp; Gestão</h3>
+      </div>
+      <div class="cat-items">
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Planilhas Personalizadas</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 130</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Planilha no Excel ou Google Sheets desenvolvida conforme sua necessidade, com fórmulas automáticas, formatação profissional e instruções de uso.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Planilhas de Controle Financeiro</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 150</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Planilha de controle de entradas e saídas, com dashboard de resumo mensal, gráficos automáticos e categorização de despesas.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Dashboards e Relatórios</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 280</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Painel visual de dados personalizado com gráficos, indicadores e tabelas — ideal para apresentar resultados de forma clara e profissional.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block cat-dark">
+      <div class="cat-header">
+        <span class="cat-number">03</span>
+        <h3 class="cat-title">Criação Visual</h3>
+      </div>
+      <div class="cat-items">
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Criação de Imagens com IA</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 80</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Criação de até 5 imagens exclusivas geradas com inteligência artificial, com base no seu briefing, em alta resolução prontas para uso digital ou impresso.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Edição e Melhoria de Fotos</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 50</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Edição profissional de até 5 fotos: remoção de fundo, correção de cores, ajuste de iluminação e retoque — entregues em alta resolução.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Criação de Artes para Redes Sociais</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 50</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Pack com até 5 artes personalizadas para Instagram, Facebook ou WhatsApp — posts, stories ou capas — no seu estilo e identidade visual.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Certificados Personalizados</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 80</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Template de certificado com identidade visual da sua marca, campos editáveis e arquivo em PDF pronto para emissão e envio.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Convites Digitais</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 95</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Convite digital animado ou estático em formato de imagem ou link interativo, personalizado com tema, cores e dados do evento.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block cat-light">
+      <div class="cat-header">
+        <span class="cat-number">04</span>
+        <h3 class="cat-title">Conteúdo &amp; Documentos</h3>
+      </div>
+      <div class="cat-items">
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Catálogos Digitais</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 200</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Catálogo em PDF ou formato digital com fotos dos produtos, descrições, preços e identidade visual da marca — até 10 produtos inclusos.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Catálogo para WhatsApp Business</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 220</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Cadastro e organização completa do catálogo no WhatsApp Business com fotos, descrições, preços e categorias — até 15 produtos.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Cardápios Digitais</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 180</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Cardápio digital elegante em PDF ou link online, com fotos dos itens, preços, categorias e QR Code para acesso fácil pelos clientes.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Apresentações Profissionais</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 230</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Apresentação em PowerPoint ou Google Slides com até 15 slides, design premium, ícones, gráficos e estrutura narrativa para impactar.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">E-books Personalizados</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 200</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">E-book formatado com capa, miolo diagramado, tipografia profissional e exportação em PDF — ideal para infoprodutos, guias ou portfólios.</div>
+        </div>
+        <div class="cat-item expandable" onclick="toggleDesc(this)">
+          <div class="cat-item-top">
+            <span class="cat-name">Documentos e Formulários Personalizados</span>
+            <div class="cat-item-right">
+              <span class="cat-price">R$ 150</span>
+              <span class="cat-chevron">&#x203A;</span>
+            </div>
+          </div>
+          <div class="cat-desc">Criação de contratos, propostas, formulários ou qualquer documento profissional com identidade visual da sua marca, em PDF editável.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Combinações Estratégicas</span>
+      <h2 class="section-title">Pacotes <em>Premium</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="packages-grid">
+
+      <div class="package-card">
+        <span class="package-tag">Pacote 01</span>
+        <h3 class="package-name">Empreendedor</h3>
+        <div class="package-price"><span>R$</span> 630</div>
+        <div class="package-divider"></div>
+        <ul class="package-items">
+          <li>Site Profissional</li>
+          <li>Logotipo Profissional</li>
+          <li>Cartão de Visita Digital</li>
+        </ul>
+      </div>
+
+      <div class="package-card">
+        <span class="package-tag">Pacote 02</span>
+        <h3 class="package-name">Presença Digital</h3>
+        <div class="package-price"><span>R$</span> 850</div>
+        <div class="package-divider"></div>
+        <ul class="package-items">
+          <li>Site Profissional</li>
+          <li>Portfólio Digital</li>
+          <li>Logotipo Profissional</li>
+          <li>Cartão de Visita Digital</li>
+        </ul>
+      </div>
+
+      <div class="package-card featured">
+        <span class="package-tag">Pacote 03 — Completo</span>
+        <h3 class="package-name">Premium</h3>
+        <div class="package-price"><span>R$</span> 1.150</div>
+        <div class="package-divider"></div>
+        <ul class="package-items">
+          <li>Site Profissional</li>
+          <li>Portfólio Digital</li>
+          <li>Logotipo Profissional</li>
+          <li>Cartão de Visita Digital</li>
+          <li>Catálogo Digital</li>
+          <li>Catálogo para WhatsApp Business</li>
+          <li>10 Artes para Redes Sociais</li>
+          <li>5 Imagens Personalizadas com IA</li>
+          <li>Edição de 10 Fotos</li>
+          <li>Suporte Inicial para Ajustes</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL ENGAGEMENT -->
+<section class="social-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Gestão de Engajamento</span>
+      <h2 class="section-title">Métricas <em>Sociais</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="social-grid">
+
+      <!-- Seguidores Mundiais -->
+      <div class="social-card">
+        <h3 class="social-card-title">Seguidores Mundiais</h3>
+        <span class="social-card-sub">Instagram Global</span>
+        <div class="social-rule"></div>
+        <div class="social-rows">
+          <div class="social-row"><span class="social-row-qty">200</span><span class="social-row-price">R$ 9,50</span></div>
+          <div class="social-row"><span class="social-row-qty">500</span><span class="social-row-price">R$ 16,00</span></div>
+          <div class="social-row"><span class="social-row-qty">700</span><span class="social-row-price">R$ 19,50</span></div>
+          <div class="social-row"><span class="social-row-qty">1.000</span><span class="social-row-price">R$ 29,00</span></div>
+          <div class="social-row"><span class="social-row-qty">2.000</span><span class="social-row-price">R$ 55,00</span></div>
+          <div class="social-row"><span class="social-row-qty">3.000</span><span class="social-row-price">R$ 65,00</span></div>
+          <div class="social-row"><span class="social-row-qty">4.000</span><span class="social-row-price">R$ 75,00</span></div>
+          <div class="social-row"><span class="social-row-qty">5.000</span><span class="social-row-price">R$ 89,00</span></div>
+          <div class="social-row"><span class="social-row-qty">10.000</span><span class="social-row-price">R$ 163,00</span></div>
+        </div>
+      </div>
+
+      <!-- Seguidores Brasileiros + Curtidas -->
+      <div class="social-card">
+        <h3 class="social-card-title">Seguidores Brasileiros</h3>
+        <span class="social-card-sub">Perfis Nacionais</span>
+        <div class="social-rule"></div>
+        <div class="social-rows">
+          <div class="social-row"><span class="social-row-qty">100</span><span class="social-row-price">R$ 9,00</span></div>
+          <div class="social-row"><span class="social-row-qty">200</span><span class="social-row-price">R$ 15,00</span></div>
+          <div class="social-row"><span class="social-row-qty">500</span><span class="social-row-price">R$ 32,00</span></div>
+          <div class="social-row"><span class="social-row-qty">1.000</span><span class="social-row-price">R$ 64,00</span></div>
+        </div>
+
+        <div class="social-subsection">
+          <span class="social-subsection-label">Curtidas Brasileiras</span>
+          <div class="social-rows">
+            <div class="social-row"><span class="social-row-qty">500</span><span class="social-row-price">R$ 15,00</span></div>
+            <div class="social-row"><span class="social-row-qty">1.000</span><span class="social-row-price">R$ 26,00</span></div>
+          </div>
+        </div>
+
+        <div class="social-subsection">
+          <span class="social-subsection-label">Curtidas Mundiais</span>
+          <div class="social-rows">
+            <div class="social-row"><span class="social-row-qty">1.000</span><span class="social-row-price">R$ 13,00</span></div>
+            <div class="social-row"><span class="social-row-qty">10.000</span><span class="social-row-price">R$ 38,00</span></div>
+            <div class="social-row"><span class="social-row-qty">20.000</span><span class="social-row-price">R$ 53,00</span></div>
+            <div class="social-row"><span class="social-row-qty">50.000</span><span class="social-row-price">R$ 78,00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Views + Alcance + Comentários -->
+      <div class="social-card">
+        <h3 class="social-card-title">Visualizações Reels</h3>
+        <span class="social-card-sub">Instagram</span>
+        <div class="social-rule"></div>
+        <div class="social-rows">
+          <div class="social-row"><span class="social-row-qty">2.000</span><span class="social-row-price">R$ 8,00</span></div>
+          <div class="social-row"><span class="social-row-qty">5.000</span><span class="social-row-price">R$ 13,00</span></div>
+          <div class="social-row"><span class="social-row-qty">10.000</span><span class="social-row-price">R$ 25,00</span></div>
+          <div class="social-row"><span class="social-row-qty">20.000</span><span class="social-row-price">R$ 35,00</span></div>
+          <div class="social-row"><span class="social-row-qty">50.000</span><span class="social-row-price">R$ 55,00</span></div>
+        </div>
+
+        <div class="social-subsection">
+          <span class="social-subsection-label">Alcance de Métricas</span>
+          <div class="social-rows">
+            <div class="social-row"><span class="social-row-qty">2.000</span><span class="social-row-price">R$ 10,00</span></div>
+            <div class="social-row"><span class="social-row-qty">5.000</span><span class="social-row-price">R$ 20,00</span></div>
+            <div class="social-row"><span class="social-row-qty">10.000</span><span class="social-row-price">R$ 30,00</span></div>
+          </div>
+        </div>
+
+        <div class="social-subsection">
+          <span class="social-subsection-label">Comentários Brasileiros</span>
+          <div class="social-rows">
+            <div class="social-row"><span class="social-row-qty">30</span><span class="social-row-price">R$ 27,00</span></div>
+            <div class="social-row"><span class="social-row-qty">50</span><span class="social-row-price">R$ 47,00</span></div>
+            <div class="social-row"><span class="social-row-qty">70</span><span class="social-row-price">R$ 60,00</span></div>
+            <div class="social-row"><span class="social-row-qty">100</span><span class="social-row-price">R$ 75,00</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<div class="payment-strip">
+  <div class="payment-inner">
+    <span class="payment-label">Condições de Pagamento</span>
+    <p class="payment-text">Pix, transferência bancária ou parcelamento conforme negociação</p>
+    <div class="payment-divider"></div>
+    <p class="payment-detail">Prazo de entrega conforme a complexidade do projeto</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Julia Assis</div>
+  <div class="footer-rule"></div>
+  <p class="footer-copy">Design Digital &amp; Marketing — Araxá, MG</p>
+</footer>
+
+
+<script>
+  function toggleDesc(el) {
+    el.classList.toggle('open');
+  }
+</script>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/5534988086470" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="26" height="26">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span>Falar no WhatsApp</span>
+</a>
+
+<style>
+  .whatsapp-float {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--burgundy);
+    color: var(--white);
+    text-decoration: none;
+    padding: 14px 22px 14px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 32px rgba(107,30,46,0.45);
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .whatsapp-float:hover {
+    background: var(--burgundy-light);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(107,30,46,0.55);
+  }
+
+  @media (max-width: 480px) {
+    .whatsapp-float span { display: none; }
+    .whatsapp-float {
+      padding: 16px;
+      bottom: 24px;
+      right: 24px;
+      border-radius: 0;
+    }
+  }
+
+  /* ── EXPANDABLE ITEMS ── */
+  .section-hint {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-gray);
+    letter-spacing: 0.08em;
+    margin-top: 16px;
+    font-style: italic;
+  }
+
+  .cat-item.expandable { flex-direction: column; align-items: stretch; cursor: pointer; }
+  .cat-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+  .cat-item-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .cat-chevron {
+    font-size: 20px;
+    color: var(--burgundy);
+    transition: transform 0.3s ease;
+    line-height: 1;
+    opacity: 0.7;
+  }
+  .cat-item.open .cat-chevron { transform: rotate(90deg); }
+
+  .cat-desc {
+    display: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.6);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    letter-spacing: 0.01em;
+  }
+  .cat-light .cat-desc {
+    color: var(--text-gray);
+    border-top: 1px solid var(--light-gray);
+  }
+  .cat-item.open .cat-desc { display: block; }
+
+</style>
+
+</body>
+</html>
